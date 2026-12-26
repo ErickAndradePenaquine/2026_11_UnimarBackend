@@ -82,6 +82,40 @@ namespace Unimar.ProjetoAcademico.Infra.Data.Migrations
                     b.ToTable("TB_Curso", (string)null);
                 });
 
+            modelBuilder.Entity("Unimar.ProjetoAcademico.Domain.Entities.Professor", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AreaAtuacao")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Titulacao")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TB_Professor", (string)null);
+                });
+
             modelBuilder.Entity("Unimar.ProjetoAcademico.Domain.Entities.Aluno", b =>
                 {
                     b.HasOne("Unimar.ProjetoAcademico.Domain.Entities.Curso", "Curso")

@@ -12,6 +12,7 @@ namespace Unimar.ProjetoAcademico.Infra.Data.Context
     {
         public DbSet<Curso> CursoSet { get; set; }
         public DbSet<Aluno> AlunoSet { get; set; }
+        public DbSet<Professor> ProfessorSet {  get; set; }
 
         protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
         {
