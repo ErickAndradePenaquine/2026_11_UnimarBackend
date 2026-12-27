@@ -1,5 +1,6 @@
 using Mapster;
 using Unimar.ProjetoAcademico.ApplicationService.Commands.Curso.Listar;
+using Unimar.ProjetoAcademico.ApplicationService.Commands.Professor.Listar;
 using Unimar.ProjetoAcademico.Domain.Entities;
 
 namespace Unimar.ProjetoAcademico.ApplicationService.Mapping;
@@ -13,6 +14,11 @@ public static class MapsterConfiguration
     {
         TypeAdapterConfig.GlobalSettings
             .NewConfig<Curso, CursoListarResponse>()
+            .Map(destination => destination.DataCadastro,
+                source => ConvertToSaoPauloTime(source.DataCadastro));
+
+        TypeAdapterConfig.GlobalSettings
+            .NewConfig<Professor, ProfessorListarResponse>()
             .Map(destination => destination.DataCadastro,
                 source => ConvertToSaoPauloTime(source.DataCadastro));
     }

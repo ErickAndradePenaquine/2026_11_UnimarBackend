@@ -24,6 +24,7 @@ namespace Unimar.ProjetoAcademico.Infra.CrossCutting.IoC
 
             services.AddScoped<IAppServiceCurso, AppServiceCurso>();
             services.AddScoped<IAppServiceAlunoFb, AppServiceAlunoFb>();
+            services.AddScoped<IAppServiceProfessor, AppServiceProfessor>();
 
             #endregion
 
@@ -31,6 +32,7 @@ namespace Unimar.ProjetoAcademico.Infra.CrossCutting.IoC
 
             services.AddScoped<IRepositoryCurso, RepositoryCurso>();
             services.AddScoped<IRepositoryAluno, RepositoryAluno>();
+            services.AddScoped<IRepositoryProfessor, RepositoryProfessor>();
 
             services.AddScoped<IRepositoryAlunoFb, RepositoryAlunoFb>();
 
